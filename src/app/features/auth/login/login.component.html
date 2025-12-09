@@ -1,0 +1,100 @@
+<div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-50 to-pink-50 dark:from-gray-900 dark:to-gray-800 py-12 px-4 sm:px-6 lg:px-8">
+  <div class="w-full max-w-md">
+    <!-- Card -->
+    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-8 space-y-6">
+      <!-- Header -->
+      <div class="text-center">
+        <h1 class="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600 mb-2">
+          📚 LibraryHub
+        </h1>
+        <h2 class="text-xl font-semibold text-gray-800 dark:text-gray-200">
+          Connectez-vous
+        </h2>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-2">
+          Accédez à votre bibliothèque personnelle
+        </p>
+      </div>
+
+      <!-- Error Message -->
+      <div *ngIf="error()" class="rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 p-4">
+        <p class="text-sm text-red-800 dark:text-red-200">{{ error() }}</p>
+      </div>
+
+      <!-- Form -->
+      <form [formGroup]="loginForm" (ngSubmit)="login()" class="space-y-4">
+        <!-- Email Field -->
+        <div>
+          <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            Email
+          </label>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            placeholder="user@library.com"
+            class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none transition-all"
+          />
+          <p *ngIf="email?.invalid && email?.touched" class="mt-1 text-sm text-red-600 dark:text-red-400">
+            {{ getErrorMessage(email) }}
+          </p>
+        </div>
+
+        <!-- Password Field -->
+        <div>
+          <label for="password" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            Mot de passe
+          </label>
+          <div class="relative">
+            <input
+              id="password"
+              [type]="showPassword() ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="Entrez votre mot de passe"
+              class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none transition-all pr-10"
+            />
+            <button
+              type="button"
+              (click)="showPassword.set(!showPassword())"
+              class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300"
+            >
+              {{ showPassword() ? '👁️' : '👁️‍🗨️' }}
+            </button>
+          </div>
+          <p *ngIf="password?.invalid && password?.touched" class="mt-1 text-sm text-red-600 dark:text-red-400">
+            {{ getErrorMessage(password) }}
+          </p>
+        </div>
+
+        <!-- Submit Button -->
+        <button
+          type="submit"
+          [disabled]="loginForm.invalid || loading()"
+          class="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold py-2 px-4 rounded-lg transition-all duration-200"
+        >
+          <span *ngIf="!loading()">Se connecter</span>
+          <span *ngIf="loading()" class="flex items-center justify-center">
+            <svg class="animate-spin h-5 w-5 mr-2" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            Connexion en cours...
+          </span>
+        </button>
+      </form>
+
+      <!-- Demo Credentials -->
+      <div class="rounded-lg bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 p-4">
+        <p class="text-xs font-semibold text-blue-900 dark:text-blue-200 uppercase mb-2">Identifiants de test</p>
+        <div class="space-y-1 text-sm text-blue-800 dark:text-blue-300">
+          <p><strong>Utilisateur:</strong> user&#64;library.com / user123</p>
+          <p><strong>Admin:</strong> admin&#64;library.com / admin123</p>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="text-center text-sm text-gray-600 dark:text-gray-400">
+        <p>Bienvenue dans votre gestionnaire de bibliothèque personnel</p>
+      </div>
+    </div>
+  </div>
+</div>

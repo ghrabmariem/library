@@ -1,0 +1,63 @@
+<div class="max-w-7xl mx-auto px-4 py-8">
+  <!-- Hero Section -->
+  <div class="bg-gradient-to-r from-purple-600 to-pink-600 rounded-2xl p-8 mb-8 text-white shadow-xl">
+    <h1 class="text-4xl font-bold mb-4">📚 Ma Bibliothèque</h1>
+    <p class="text-lg opacity-90 mb-6">Gérez et découvrez vos livres préférés</p>
+    <button *ngIf="authService.isAdmin()" [routerLink]="['/books/add']" 
+            class="bg-white text-purple-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-all transform hover:scale-105">
+      ➕ Ajouter un livre
+    </button>
+  </div>
+
+  <!-- Search & Filters -->
+  <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg mb-8">
+    <div class="flex flex-col md:flex-row gap-4">
+      <input type="text" 
+             [(ngModel)]="searchTerm"
+             (ngModelChange)="onSearch()"
+             placeholder="🔍 Rechercher un livre, auteur..."
+             class="flex-1 px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 
+                    dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-purple-500 
+                    focus:border-transparent transition-all">
+      
+      <select [(ngModel)]="selectedCategory" 
+              (ngModelChange)="onFilterChange()"
+              class="px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 
+                     dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-purple-500 
+                     focus:border-transparent transition-all">
+        <option value="">Toutes les catégories</option>
+        <option value="fiction">📖 Fiction</option>
+        <option value="science">🔬 Science</option>
+        <option value="history">🏛️ Histoire</option>
+        <option value="fantasy">🐉 Fantasy</option>
+        <option value="mystery">🔍 Mystère</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  @if (loading()) {
+    <div class="text-center py-20">
+      <div class="inline-block animate-spin rounded-full h-16 w-16 border-4 border-purple-600 border-t-transparent"></div>
+      <p class="mt-4 text-xl text-gray-600 dark:text-gray-400">Chargement des livres...</p>
+    </div>
+  } 
+  
+  <!-- Empty State -->
+  @else if (filteredBooks().length === 0) {
+    <div class="text-center py-20">
+      <span class="text-8xl">📚</span>
+      <p class="mt-6 text-2xl font-semibold text-gray-600 dark:text-gray-400">Aucun livre trouvé</p>
+      <p class="mt-2 text-gray-500 dark:text-gray-500">Essayez de modifier vos critères de recherche</p>
+    </div>
+  } 
+  
+  <!-- Books Grid -->
+  @else {
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      @for (book of filteredBooks(); track book.id) {
+        <app-book-card [book]="book" (viewDetails)="onViewDetails($event)"></app-book-card>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,67 @@
+<div class="space-y-6">
+  <h1 class="text-3xl font-bold text-gray-900 dark:text-white">📚 My Reading List</h1>
+
+  <div *ngIf="loading()" class="text-center py-12">
+    <div class="inline-block animate-spin rounded-full h-12 w-12 border-4 border-purple-600 border-t-transparent"></div>
+  </div>
+
+  <div *ngIf="!loading()" class="space-y-8">
+    <!-- To Read -->
+    <div>
+      <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">📖 To Read</h2>
+      <div *ngIf="getReadingsByStatus('to-read').length === 0" class="text-gray-600 dark:text-gray-400">
+        No books to read yet.
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div *ngFor="let reading of getReadingsByStatus('to-read')" 
+             class="bg-white dark:bg-gray-800 rounded-lg p-4 shadow-md">
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="font-bold text-gray-900 dark:text-white">Book {{ reading.bookId }}</h3>
+            <button (click)="deleteReading(reading.id)" class="text-red-600 hover:underline text-sm">Delete</button>
+          </div>
+          <p class="text-gray-600 dark:text-gray-400 text-sm">Status: {{ reading.status | readingStatus }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reading -->
+    <div>
+      <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">📕 Reading</h2>
+      <div *ngIf="getReadingsByStatus('reading').length === 0" class="text-gray-600 dark:text-gray-400">
+        No books currently reading.
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div *ngFor="let reading of getReadingsByStatus('reading')" 
+             class="bg-white dark:bg-gray-800 rounded-lg p-4 shadow-md">
+          <div class="flex justify-between items-start mb-3">
+            <h3 class="font-bold text-gray-900 dark:text-white">Book {{ reading.bookId }}</h3>
+            <button (click)="deleteReading(reading.id)" class="text-red-600 hover:underline text-sm">Delete</button>
+          </div>
+          <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2 mb-2">
+            <div class="bg-gradient-to-r from-purple-600 to-pink-600 h-2 rounded-full" 
+                 [style.width.%]="reading.progress"></div>
+          </div>
+          <p class="text-sm text-gray-600 dark:text-gray-400">{{ reading.currentPage | readingProgress:reading.pageCount }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Completed -->
+    <div>
+      <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">✅ Completed</h2>
+      <div *ngIf="getReadingsByStatus('completed').length === 0" class="text-gray-600 dark:text-gray-400">
+        No books completed yet.
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div *ngFor="let reading of getReadingsByStatus('completed')" 
+             class="bg-white dark:bg-gray-800 rounded-lg p-4 shadow-md">
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="font-bold text-gray-900 dark:text-white">Book {{ reading.bookId }}</h3>
+            <button (click)="deleteReading(reading.id)" class="text-red-600 hover:underline text-sm">Delete</button>
+          </div>
+          <p class="text-gray-600 dark:text-gray-400 text-sm">✅ Completed</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,232 @@
+{
+  "books": [
+    {
+      "id": "book_1",
+      "title": "1984",
+      "authors": [
+        "George Orwell"
+      ],
+      "isbn": "9780451524935",
+      "publishedDate": "1949-06-08T00:00:00.000Z",
+      "pageCount": 328,
+      "description": "Un roman dystopique sur un régime totalitaire qui contrôle chaque aspect de la vie.",
+      "coverImage": "https://covers.openlibrary.org/b/id/7222246-L.jpg",
+      "categoryId": "fiction",
+      "language": "fr",
+      "publisher": "Secker & Warburg",
+      "averageRating": 4.8,
+      "ratingsCount": 1247,
+      "createdAt": "2024-01-15T10:30:00.000Z",
+      "updatedAt": "2024-12-01T15:20:00.000Z"
+    },
+    {
+      "id": "book_2",
+      "title": "Sapiens: Une brève histoire de l'humanité",
+      "authors": [
+        "Yuval Noah Harari"
+      ],
+      "isbn": "9780062316097",
+      "publishedDate": "2011-01-01T00:00:00.000Z",
+      "pageCount": 443,
+      "description": "L'histoire de l'humanité depuis l'âge de pierre jusqu'à l'ère moderne.",
+      "coverImage": "https://covers.openlibrary.org/b/id/8492396-L.jpg",
+      "categoryId": "history",
+      "language": "fr",
+      "publisher": "Harper",
+      "averageRating": 4.5,
+      "ratingsCount": 892,
+      "createdAt": "2024-02-20T09:15:00.000Z",
+      "updatedAt": "2024-11-28T11:45:00.000Z"
+    },
+    {
+      "id": "book_3",
+      "title": "Le Seigneur des Anneaux",
+      "authors": [
+        "J.R.R. Tolkien"
+      ],
+      "isbn": "9780544003415",
+      "publishedDate": "1954-07-29T00:00:00.000Z",
+      "pageCount": 1178,
+      "description": "Une épopée fantasy sur la quête pour détruire un anneau maléfique.",
+      "coverImage": "https://covers.openlibrary.org/b/id/8231445-L.jpg",
+      "categoryId": "fantasy",
+      "language": "fr",
+      "publisher": "Allen & Unwin",
+      "averageRating": 5,
+      "ratingsCount": 2156,
+      "createdAt": "2024-03-10T14:22:00.000Z",
+      "updatedAt": "2024-12-05T08:30:00.000Z"
+    },
+    {
+      "id": "book_4",
+      "title": "Une brève histoire du temps",
+      "authors": [
+        "Stephen Hawking"
+      ],
+      "isbn": "9780553380163",
+      "publishedDate": "1988-04-01T00:00:00.000Z",
+      "pageCount": 212,
+      "description": "Les concepts cosmologiques expliqués pour le grand public.",
+      "coverImage": "https://covers.openlibrary.org/b/id/8492506-L.jpg",
+      "categoryId": "science",
+      "language": "fr",
+      "publisher": "Bantam",
+      "averageRating": 4.3,
+      "ratingsCount": 654,
+      "createdAt": "2024-04-05T16:18:00.000Z",
+      "updatedAt": "2024-11-30T13:25:00.000Z"
+    },
+    {
+      "id": "book_5",
+      "title": "L'Étranger",
+      "authors": [
+        "Albert Camus"
+      ],
+      "isbn": "9780679720201",
+      "publishedDate": "1942-01-01T00:00:00.000Z",
+      "pageCount": 159,
+      "description": "L'histoire de Meursault, un homme indifférent condamné pour meurtre.",
+      "coverImage": "https://covers.openlibrary.org/b/id/8235886-L.jpg",
+      "categoryId": "fiction",
+      "language": "fr",
+      "publisher": "Gallimard",
+      "averageRating": 4.6,
+      "ratingsCount": 987,
+      "createdAt": "2024-05-12T11:40:00.000Z",
+      "updatedAt": "2024-12-03T17:55:00.000Z"
+    },
+    {
+      "id": "book_1765317748667",
+      "title": "test",
+      "authors": [
+        "auteur1"
+      ],
+      "isbn": "1234567890123",
+      "pageCount": 300,
+      "publishedDate": "2024-06-04",
+      "categoryId": "mystery",
+      "description": "test test ",
+      "coverImage": "http://mywebsite.net/photos/photo.png",
+      "language": "en",
+      "publisher": "editeur1",
+      "averageRating": 0,
+      "ratingsCount": 0,
+      "createdAt": "2025-12-09T22:02:28.667Z",
+      "updatedAt": "2025-12-09T22:02:28.667Z"
+    }
+  ],
+  "categories": [
+    {
+      "id": "fiction",
+      "name": "Fiction",
+      "description": "Romans et nouvelles de fiction",
+      "icon": "📖",
+      "color": "#8B5CF6"
+    },
+    {
+      "id": "non-fiction",
+      "name": "Non-Fiction",
+      "description": "Livres documentaires et essais",
+      "icon": "📚",
+      "color": "#EC4899"
+    },
+    {
+      "id": "science",
+      "name": "Science",
+      "description": "Livres scientifiques et techniques",
+      "icon": "🔬",
+      "color": "#3B82F6"
+    },
+    {
+      "id": "history",
+      "name": "Histoire",
+      "description": "Livres d'histoire et biographies historiques",
+      "icon": "🏛️",
+      "color": "#F59E0B"
+    },
+    {
+      "id": "fantasy",
+      "name": "Fantasy",
+      "description": "Romans de fantasy et mondes imaginaires",
+      "icon": "🐉",
+      "color": "#10B981"
+    },
+    {
+      "id": "mystery",
+      "name": "Mystère",
+      "description": "Romans policiers et thrillers",
+      "icon": "🔍",
+      "color": "#EF4444"
+    }
+  ],
+  "readings": [
+    {
+      "id": "reading_1",
+      "bookId": "book_1",
+      "userId": "user_1",
+      "status": "to-read",
+      "currentPage": 328,
+      "startDate": "2024-11-01T00:00:00.000Z",
+      "finishDate": "2024-11-15T00:00:00.000Z",
+      "progress": null,
+      "notes": "Un chef-d'œuvre intemporel. Très pertinent aujourd'hui.",
+      "createdAt": "2024-11-01T10:00:00.000Z",
+      "updatedAt": "2025-12-09T19:31:02.511Z"
+    },
+    {
+      "id": "reading_2",
+      "bookId": "book_2",
+      "userId": "user_1",
+      "status": "reading",
+      "currentPage": 287,
+      "startDate": "2024-11-20T00:00:00.000Z",
+      "progress": 65,
+      "notes": "Fascinant ! Change ma perspective sur l'histoire humaine.",
+      "createdAt": "2024-11-20T09:15:00.000Z",
+      "updatedAt": "2025-12-09T19:32:05.718Z"
+    },
+    {
+      "id": "reading_3",
+      "bookId": "book_3",
+      "userId": "user_1",
+      "status": "completed",
+      "currentPage": 0,
+      "progress": 0,
+      "notes": "Sur ma liste depuis longtemps. Hâte de commencer !",
+      "createdAt": "2024-10-15T14:20:00.000Z",
+      "updatedAt": "2025-12-09T19:31:51.617Z"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review_1",
+      "bookId": "book_1",
+      "userId": "user_1",
+      "userName": "Jean Dupont",
+      "rating": 5,
+      "title": "Un classique intemporel",
+      "content": "1984 reste incroyablement pertinent aujourd'hui. Orwell a créé un monde dystopique qui résonne avec de nombreux aspects de notre société moderne.",
+      "helpful": 42,
+      "createdAt": "2024-11-16T10:30:00.000Z",
+      "updatedAt": "2024-11-16T10:30:00.000Z"
+    }
+  ],
+  "users": [
+    {
+      "id": "user_1",
+      "email": "user@library.com",
+      "name": "Utilisateur Test",
+      "role": "user",
+      "avatar": "https://ui-avatars.com/api/?name=User+Test&background=8B5CF6&color=fff",
+      "joinDate": "2024-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "admin_1",
+      "email": "admin@library.com",
+      "name": "Admin",
+      "role": "admin",
+      "avatar": "https://ui-avatars.com/api/?name=Admin&background=EC4899&color=fff",
+      "joinDate": "2024-01-01T00:00:00.000Z"
+    }
+  ]
+}

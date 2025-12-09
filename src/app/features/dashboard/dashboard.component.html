@@ -1,0 +1,102 @@
+<div class="space-y-8">
+  <!-- Header -->
+  <div class="bg-gradient-to-r from-purple-600 to-pink-600 rounded-2xl p-8 text-white shadow-xl">
+    <h1 class="text-4xl font-bold mb-2">📊 Mon Tableau de Bord</h1>
+    <p class="text-lg opacity-90">Suivez votre progression de lecture</p>
+  </div>
+
+  <!-- Statistics Grid -->
+  <div *ngIf="!loading()" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <!-- Total Books -->
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-gray-600 dark:text-gray-400 text-sm font-semibold uppercase">Total Livres</p>
+          <p class="text-4xl font-bold text-gray-900 dark:text-white mt-2">{{ stats().totalBooks }}</p>
+        </div>
+        <div class="text-5xl opacity-20">📚</div>
+      </div>
+    </div>
+
+    <!-- To Read -->
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow border-l-4 border-blue-500">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-gray-600 dark:text-gray-400 text-sm font-semibold uppercase">À Lire</p>
+          <p class="text-4xl font-bold text-blue-600 mt-2">{{ stats().booksToRead }}</p>
+        </div>
+        <div class="text-5xl opacity-20">📖</div>
+      </div>
+    </div>
+
+    <!-- Reading -->
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow border-l-4 border-yellow-500">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-gray-600 dark:text-gray-400 text-sm font-semibold uppercase">En Cours</p>
+          <p class="text-4xl font-bold text-yellow-600 mt-2">{{ stats().booksReading }}</p>
+        </div>
+        <div class="text-5xl opacity-20">📕</div>
+      </div>
+    </div>
+
+    <!-- Completed -->
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow border-l-4 border-green-500">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-gray-600 dark:text-gray-400 text-sm font-semibold uppercase">Terminés</p>
+          <p class="text-4xl font-bold text-green-600 mt-2">{{ stats().booksCompleted }}</p>
+        </div>
+        <div class="text-5xl opacity-20">✅</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading()" class="text-center py-20">
+    <div class="inline-block animate-spin rounded-full h-16 w-16 border-4 border-purple-600 border-t-transparent"></div>
+    <p class="mt-4 text-xl text-gray-600 dark:text-gray-400">Chargement des statistiques...</p>
+  </div>
+
+  <!-- Recent Activity -->
+  <div *ngIf="!loading() && recentReadings().length > 0" class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8">
+    <h2 class="text-2xl font-bold mb-6 dark:text-white">📈 Activité Récente</h2>
+    
+    <div class="space-y-4">
+      <div *ngFor="let reading of recentReadings()" class="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors">
+        <div class="flex items-center space-x-4">
+          <div class="text-3xl">📖</div>
+          <div>
+            <p class="font-semibold text-gray-900 dark:text-white">Livre {{ reading.bookId }}</p>
+            <p class="text-sm text-gray-600 dark:text-gray-400">{{ reading.status | readingStatus }}</p>
+          </div>
+        </div>
+        <div class="text-right">
+          <p class="font-bold text-purple-600 dark:text-purple-400">{{ reading.progress }}%</p>
+          <p class="text-xs text-gray-500 dark:text-gray-400">{{ reading.updatedAt | date:'short' }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <a routerLink="/books" 
+       class="bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all transform hover:scale-105 text-center">
+      <div class="text-4xl mb-3">📚</div>
+      <h3 class="font-bold text-lg">Parcourir les Livres</h3>
+    </a>
+
+    <a *ngIf="authService.isAdmin()" routerLink="/books/add" 
+       class="bg-gradient-to-r from-purple-600 to-purple-700 text-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all transform hover:scale-105 text-center">
+      <div class="text-4xl mb-3">➕</div>
+      <h3 class="font-bold text-lg">Ajouter un Livre</h3>
+    </a>
+
+    <a routerLink="/reading" 
+       class="bg-gradient-to-r from-pink-600 to-pink-700 text-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all transform hover:scale-105 text-center">
+      <div class="text-4xl mb-3">📖</div>
+      <h3 class="font-bold text-lg">Ma Lecture</h3>
+    </a>
+  </div>
+</div>

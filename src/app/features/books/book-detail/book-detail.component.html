@@ -1,0 +1,123 @@
+<div class="max-w-7xl mx-auto px-4 py-8">
+  @if (loading()) {
+    <div class="text-center py-20">
+      <div class="inline-block animate-spin rounded-full h-16 w-16 border-4 border-purple-600 border-t-transparent"></div>
+      <p class="mt-4 text-xl text-gray-600 dark:text-gray-400">Chargement...</p>
+    </div>
+  } @else if (book()) {
+    <!-- Back Button -->
+    <button [routerLink]="['/books']" 
+            class="mb-6 flex items-center text-purple-600 hover:text-purple-700 font-semibold 
+                   transition-all transform hover:translate-x-[-4px]">
+      ← Retour à la liste
+    </button>
+
+    <!-- Book Header -->
+    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden mb-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 p-8">
+        <!-- Image -->
+        <div class="md:col-span-1">
+          <img [src]="book()!.coverImage" 
+               [alt]="book()!.title"
+               (error)="onImageError($event)"
+               class="w-full rounded-xl shadow-lg">
+        </div>
+
+        <!-- Info -->
+        <div class="md:col-span-2">
+          <!-- Category Badge -->
+          <span class="inline-block px-4 py-2 text-sm font-semibold rounded-full mb-4
+                       bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-300">
+            {{ book()!.categoryId | bookCategory }}
+          </span>
+
+          <!-- Title -->
+          <h1 class="text-4xl font-bold mb-3 dark:text-white">
+            {{ book()!.title }}
+          </h1>
+
+          <!-- Authors -->
+          <p class="text-xl text-gray-600 dark:text-gray-400 mb-4">
+            Par {{ book()!.authors | authorList }}
+          </p>
+
+          <!-- Rating -->
+          <div class="flex items-center mb-6">
+            <span class="text-3xl mr-3">{{ book()!.averageRating | ratingStars }}</span>
+            <span class="text-lg text-gray-600 dark:text-gray-400">
+              {{ book()!.averageRating }}/5 ({{ book()!.ratingsCount }} avis)
+            </span>
+          </div>
+
+          <!-- Stats Grid -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+            <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg text-center">
+              <div class="text-2xl mb-1">📄</div>
+              <div class="text-sm text-gray-600 dark:text-gray-400">Pages</div>
+              <div class="text-lg font-bold dark:text-white">{{ book()!.pageCount }}</div>
+            </div>
+
+            <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg text-center">
+              <div class="text-2xl mb-1">📅</div>
+              <div class="text-sm text-gray-600 dark:text-gray-400">Année</div>
+              <div class="text-lg font-bold dark:text-white">
+                {{ book()!.publishedDate | date:'yyyy' }}
+              </div>
+            </div>
+
+            <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg text-center">
+              <div class="text-2xl mb-1">🌍</div>
+              <div class="text-sm text-gray-600 dark:text-gray-400">Langue</div>
+              <div class="text-lg font-bold dark:text-white">{{ book()!.language }}</div>
+            </div>
+
+            <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg text-center">
+              <div class="text-2xl mb-1">🏢</div>
+              <div class="text-sm text-gray-600 dark:text-gray-400">Éditeur</div>
+              <div class="text-lg font-bold dark:text-white truncate">{{ book()!.publisher }}</div>
+            </div>
+          </div>
+
+          <!-- ISBN -->
+          <div class="text-sm text-gray-500 dark:text-gray-400">
+            ISBN: {{ book()!.isbn }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="bg-white dark:bg-gray-800 rounded-t-xl shadow-lg">
+      <nav class="flex border-b border-gray-200 dark:border-gray-700">
+        <a [routerLink]="['overview']"
+           routerLinkActive="border-purple-600 text-purple-600"
+           class="px-6 py-4 font-semibold border-b-2 border-transparent hover:border-purple-400 
+                  transition-all dark:text-gray-300 dark:hover:text-purple-400">
+          📝 Vue d'ensemble
+        </a>
+        <a [routerLink]="['reviews']"
+           routerLinkActive="border-purple-600 text-purple-600"
+           class="px-6 py-4 font-semibold border-b-2 border-transparent hover:border-purple-400 
+                  transition-all dark:text-gray-300 dark:hover:text-purple-400">
+          💬 Avis
+        </a>
+        <a [routerLink]="['reading']"
+           routerLinkActive="border-purple-600 text-purple-600"
+           class="px-6 py-4 font-semibold border-b-2 border-transparent hover:border-purple-400 
+                  transition-all dark:text-gray-300 dark:hover:text-purple-400">
+          📖 Ma lecture
+        </a>
+      </nav>
+    </div>
+
+    <!-- Router Outlet for Child Routes -->
+    <div class="bg-white dark:bg-gray-800 rounded-b-xl shadow-lg p-8">
+      <router-outlet></router-outlet>
+    </div>
+  } @else {
+    <div class="text-center py-20">
+      <span class="text-8xl">❌</span>
+      <p class="mt-6 text-2xl font-semibold text-gray-600 dark:text-gray-400">Livre introuvable</p>
+    </div>
+  }
+</div>

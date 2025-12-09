@@ -1,0 +1,238 @@
+<div class="max-w-4xl mx-auto px-4 py-8">
+  <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8">
+    <!-- Header -->
+    <div class="mb-8">
+      <h2 class="text-3xl font-bold mb-2 dark:text-white">📚 Ajouter un nouveau livre</h2>
+      <p class="text-gray-600 dark:text-gray-400">Remplissez les informations ci-dessous</p>
+    </div>
+    
+    <form [formGroup]="bookForm" (ngSubmit)="onSubmit()">
+      <!-- Titre -->
+      <div class="mb-6">
+        <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+          Titre <span class="text-red-500">*</span>
+        </label>
+        <input type="text" 
+               formControlName="title"
+               appAutoFocus
+               placeholder="Ex: Le Seigneur des Anneaux"
+               class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 
+                      dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-purple-500 
+                      focus:border-transparent transition-all"
+               [class.border-red-500]="bookForm.get('title')?.invalid && bookForm.get('title')?.touched">
+        
+        @if (bookForm.get('title')?.invalid && bookForm.get('title')?.touched) {
+          <p class="text-red-500 text-sm mt-2">
+            {{ validationService.getErrorMessage(bookForm.get('title')) }}
+          </p>
+        }
+      </div>
+
+      <!-- Auteurs (FormArray) -->
+      <div class="mb-6">
+        <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+          Auteur(s) <span class="text-red-500">*</span>
+        </label>
+        <div formArrayName="authors" class="space-y-3">
+          @for (author of authors.controls; track $index) {
+            <div class="flex gap-3">
+              <input type="text" 
+                     [formControlName]="$index"
+                     placeholder="Nom de l'auteur"
+                     class="flex-1 px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 
+                            dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-purple-500 
+                            focus:border-transparent transition-all"
+                     [class.border-red-500]="author.invalid && author.touched">
+              
+              @if (authors.length > 1) {
+                <button type="button" 
+                        (click)="removeAuthor($index)"
+                        class="px-4 py-3 bg-red-500 text-white rounded-lg hover:bg-red-600 
+                               transition-all transform hover:scale-105 active:scale-95">
+                  ✖️
+                </button>
+              }
+            </div>
+          }
+        </div>
+        
+        <button type="button" 
+                (click)="addAuthor()"
+                class="mt-3 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 
+                       transition-all transform hover:scale-105 active:scale-95 text-sm font-semibold">
+          ➕ Ajouter un auteur
+        </button>
+      </div>
+
+      <!-- ISBN -->
+      <div class="mb-6">
+        <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+          ISBN <span class="text-red-500">*</span>
+        </label>
+        <input type="text" 
+               formControlName="isbn"
+               placeholder="Ex: 9780544003415"
+               class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 
+                      dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-purple-500 
+                      focus:border-transparent transition-all"
+               [class.border-red-500]="bookForm.get('isbn')?.invalid && bookForm.get('isbn')?.touched">
+        
+        @if (bookForm.get('isbn')?.pending) {
+          <p class="text-blue-500 text-sm mt-2 flex items-center">
+            <span class="animate-spin mr-2">⏳</span> Vérification de l'ISBN...
+          </p>
+        }
+        
+        @if (bookForm.get('isbn')?.invalid && bookForm.get('isbn')?.touched) {
+          <p class="text-red-500 text-sm mt-2">
+            {{ validationService.getErrorMessage(bookForm.get('isbn')) }}
+          </p>
+        }
+      </div>
+
+      <!-- Pages et Date -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <!-- Nombre de pages -->
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+            Nombre de pages <span class="text-red-500">*</span>
+          </label>
+          <input type="number" 
+                 formControlName="pageCount"
+                 placeholder="Ex: 328"
+                 min="1"
+                 class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 
+                        dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-purple-500 
+                        focus:border-transparent transition-all"
+                 [class.border-red-500]="bookForm.get('pageCount')?.invalid && bookForm.get('pageCount')?.touched">
+          
+          @if (bookForm.get('pageCount')?.invalid && bookForm.get('pageCount')?.touched) {
+            <p class="text-red-500 text-sm mt-2">
+              {{ validationService.getErrorMessage(bookForm.get('pageCount')) }}
+            </p>
+          }
+        </div>
+        
+        <!-- Date de publication -->
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+            Date de publication <span class="text-red-500">*</span>
+          </label>
+          <input type="date" 
+                 formControlName="publishedDate"
+                 class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 
+                        dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-purple-500 
+                        focus:border-transparent transition-all"
+                 [class.border-red-500]="bookForm.get('publishedDate')?.invalid && bookForm.get('publishedDate')?.touched">
+          
+          @if (bookForm.get('publishedDate')?.invalid && bookForm.get('publishedDate')?.touched) {
+            <p class="text-red-500 text-sm mt-2">
+              {{ validationService.getErrorMessage(bookForm.get('publishedDate')) }}
+            </p>
+          }
+        </div>
+      </div>
+
+      <!-- Catégorie -->
+      <div class="mb-6">
+        <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+          Catégorie <span class="text-red-500">*</span>
+        </label>
+        <select formControlName="categoryId"
+                class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 
+                       dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-purple-500 
+                       focus:border-transparent transition-all"
+                [class.border-red-500]="bookForm.get('categoryId')?.invalid && bookForm.get('categoryId')?.touched">
+          <option value="">Sélectionner une catégorie...</option>
+          <option value="fiction">📖 Fiction</option>
+          <option value="non-fiction">📚 Non-Fiction</option>
+          <option value="science">🔬 Science</option>
+          <option value="history">🏛️ Histoire</option>
+          <option value="fantasy">🐉 Fantasy</option>
+          <option value="mystery">🔍 Mystère</option>
+        </select>
+        
+        @if (bookForm.get('categoryId')?.invalid && bookForm.get('categoryId')?.touched) {
+          <p class="text-red-500 text-sm mt-2">
+            {{ validationService.getErrorMessage(bookForm.get('categoryId')) }}
+          </p>
+        }
+      </div>
+
+      <!-- Description -->
+      <div class="mb-6">
+        <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+          Description
+        </label>
+        <textarea formControlName="description"
+                  rows="4"
+                  placeholder="Résumé du livre..."
+                  class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 
+                         dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-purple-500 
+                         focus:border-transparent transition-all resize-none">
+        </textarea>
+      </div>
+
+      <!-- URL de couverture -->
+      <div class="mb-6">
+        <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+          URL de la couverture
+        </label>
+        <input type="url" 
+               formControlName="coverImage"
+               placeholder="https://example.com/cover.jpg"
+               class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 
+                      dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-purple-500 
+                      focus:border-transparent transition-all"
+               [class.border-red-500]="bookForm.get('coverImage')?.invalid && bookForm.get('coverImage')?.touched">
+        
+        @if (bookForm.get('coverImage')?.invalid && bookForm.get('coverImage')?.touched) {
+          <p class="text-red-500 text-sm mt-2">
+            {{ validationService.getErrorMessage(bookForm.get('coverImage')) }}
+          </p>
+        }
+      </div>
+
+      <!-- Éditeur -->
+      <div class="mb-8">
+        <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+          Éditeur
+        </label>
+        <input type="text" 
+               formControlName="publisher"
+               placeholder="Ex: Gallimard"
+               class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 
+                      dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-purple-500 
+                      focus:border-transparent transition-all">
+      </div>
+
+      <!-- Boutons -->
+      <div class="flex flex-col sm:flex-row gap-4">
+        <button type="submit" 
+                [disabled]="bookForm.invalid || bookForm.pending || isSubmitting"
+                class="flex-1 bg-gradient-to-r from-purple-600 to-pink-600 text-white 
+                       px-6 py-4 rounded-lg font-semibold hover:from-purple-700 hover:to-pink-700 
+                       disabled:opacity-50 disabled:cursor-not-allowed transition-all 
+                       transform hover:scale-105 active:scale-95 disabled:transform-none">
+          @if (isSubmitting) {
+            <span class="flex items-center justify-center">
+              <span class="animate-spin mr-2">⏳</span> Enregistrement...
+            </span>
+          } @else {
+            <span>✅ Enregistrer le livre</span>
+          }
+        </button>
+        
+        <button type="button" 
+                (click)="onCancel()"
+                [disabled]="isSubmitting"
+                class="px-6 py-4 border-2 border-gray-300 dark:border-gray-600 rounded-lg 
+                       font-semibold hover:bg-gray-100 dark:hover:bg-gray-700 dark:text-white 
+                       transition-all transform hover:scale-105 active:scale-95 
+                       disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none">
+          ❌ Annuler
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
